@@ -1,0 +1,45 @@
+:root {
+  --vp-font-family-base: Inter, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --vp-c-brand-1: #1256bd;
+  --vp-c-brand-2: #0e4eab;
+  --vp-c-brand-3: #155ed0;
+  --vp-c-brand-soft: rgb(22 114 232 / 10%);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(115deg, #174ac1, #007bb8);
+  --vp-home-hero-image-background-image: radial-gradient(ellipse, #c6e9ff, transparent 68%);
+  --vp-home-hero-image-filter: blur(42px);
+}
+.dark {
+  --vp-c-brand-1: #8fc4ff;
+  --vp-c-brand-2: #66a6f9;
+  --vp-home-hero-name-background: linear-gradient(115deg, #82acff, #79e8ff);
+  --vp-home-hero-image-background-image: radial-gradient(ellipse, #123657, transparent 70%);
+}
+.VPHome .VPHero .name { letter-spacing: -.035em; }
+.VPHome .VPHero .text { font-size: clamp(26px, 3.3vw, 44px); line-height: 1.35; }
+.VPHome .VPHero .tagline { max-width: 28em; font-size: 18px; line-height: 1.75; }
+.VPHome .VPHero .image-src { width: 100%; max-width: 500px; max-height: none; }
+.VPHome .VPFeature { border-radius: 16px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); }
+.VPHome .VPFeature .title { font-size: 18px; }
+.VPHome .VPFeature .icon { width: 40px; height: 40px; background: var(--vp-c-brand-soft); }
+.VPHome .vp-doc { max-width: 1280px; margin: 0 auto; }
+.VPHome .vp-doc h2 { border: none; margin-top: 24px; }
+.VPHome .vp-doc ul { list-style: none; padding: 0; }
+.VPHome .vp-doc li { border-top: 1px solid var(--vp-c-divider); padding: 14px 0; margin: 0; }
+.VPHome .vp-doc li a { display: inline-block; min-width: 14em; text-decoration: none; font-weight: 600; }
+.VPHome .vp-doc li a:hover { text-decoration: underline; }
+.vp-doc img { border: 1px solid var(--vp-c-divider); border-radius: 10px; margin: 24px auto; }
+.vp-doc a { text-underline-offset: 4px; }
+.vp-doc th { white-space: nowrap; }
+@media (min-width: 960px) {
+  .VPHome .VPHero { padding-top: 84px; padding-bottom: 68px; }
+  .VPHome .VPHero .image-container { width: 100%; transform: none; }
+}
+@media (max-width: 959px) {
+  .VPHome .VPHero .image-container { width: min(94vw, 380px); height: 224px; }
+  .VPHome .VPHero .image { margin-bottom: 4px; }
+  .VPHome .VPHero .tagline { margin: auto; font-size: 16px; }
+}
+@media (max-width: 639px) {
+  .VPHome .vp-doc li a { display: block; margin-bottom: 4px; }
+}

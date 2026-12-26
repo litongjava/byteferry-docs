@@ -1,0 +1,9 @@
+node_modules/
+.vitepress/cache/
+.vitepress/dist/
+.wrangler/
+.agents/
+.env*
+*.log
+.DS_Store
+temp/

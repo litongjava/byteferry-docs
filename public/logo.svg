@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64">
+  <title>ByteFerry</title>
+  <defs>
+    <linearGradient id="water" x2="0.45" y2="1">
+      <stop stop-color="#159fff"/>
+      <stop offset="1" stop-color="#1640bc"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#water)"/>
+  <path fill="#fff" d="M12 18h8v8h-8zM24 18h13v-6q0-3 3-1l13 10q1 1 0 2L40 33q-3 2-3-1v-6H24z"/>
+  <path fill="#8af2ff" transform="rotate(180 32 32)" d="M12 18h8v8h-8zM24 18h13v-6q0-3 3-1l13 10q1 1 0 2L40 33q-3 2-3-1v-6H24z"/>
+</svg>
