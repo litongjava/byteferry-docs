@@ -18,7 +18,7 @@ Windows 包未使用 Authenticode 签名，macOS 使用临时签名而非 Develo
 
 ## 从程序源码编译
 
-以下命令适用于已获程序源码访问权限的开发者。在含 `Cargo.toml` 和 `Cargo.lock` 的**程序仓库**根目录运行，不是在文档仓库运行。准备近期稳定版 Rust 和对应平台的编译工具链。
+以下命令适用于已获程序源码访问权限的开发者。在含 `Cargo.toml` 和 `Cargo.lock` 的**程序仓库**根目录运行，不是在文档仓库运行。准备近期稳定版 Rust、对应平台的 C/C++ 工具链，并确保 Cargo 有权限读取锁定的私有 Git 依赖 `io-nexus/hysteria-rs`。只使用成品的用户不需要源码权限。
 
 ::: code-group
 ```sh [Linux / macOS]
@@ -40,14 +40,16 @@ byteferry serve --help
 
 macOS 需要 Xcode 命令行工具。Linux 若发行包与系统 glibc 不兼容，可直接在目标环境编译。上面的 `PATH` 只在当前终端生效；其他终端请使用可执行文件的绝对路径，或再设置一次。
 
-## 是否需要安装 Hysteria 2
+## 是否需要安装 Hysteria 2 {#engine}
 
-普通 TLS 传输不需要。内嵌版会带上项目校验过的官方 Hysteria 2 运行时；默认源码构建不含运行时。在需要 UDP 的两端运行：
+**默认不需要。** 普通 TLS 不用 Hysteria。UDP 直连和 Realms 默认使用集成在 ByteFerry 进程内的 [hysteria-rs](https://hysteria-rs.io.nexus/)，无需单独安装可执行文件。在两端运行：
 
 ```sh
 byteferry runtime
 ```
 
-如需自行打包，先核对目标平台的官方 v2.14.1 镜像与程序仓库 `packaging/hysteria.sha256`，构建前将 `BYTEFERRY_HYSTERIA_BIN` 设为镜像的绝对路径。精简版运行时也可用 `BYTEFERRY_HYSTERIA` 指定匹配的外部镜像。不要混用平台或版本。
+`hysteria-rs · in-process · 12977cd` 是输出示例，末尾是构建时使用的 Rust 库修订号，可能随版本变化。没有内嵌官方 Hysteria 的提示不是 Rust 引擎报错。
+
+只有手动选择 `--hysteria-engine official` 才需要官方 v2.14.1。可用 `BYTEFERRY_HYSTERIA` 指定匹配的外部程序；自行打包时也可按 `packaging/hysteria.sha256` 核对镜像，然后在构建前把 `BYTEFERRY_HYSTERIA_BIN` 设为镜像绝对路径。官方引擎会在临时目录中校验并运行子进程，目录需允许执行。
 
 下一步：[在本机传输一个文件](./start.md) · [已有配对文件，直接打开桌面端](../desktop/index.md)

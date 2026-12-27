@@ -10,14 +10,14 @@
 
 ## UDP 直连失败，Realms 也超时怎么办？ {#udp}
 
-1. 两端运行 `byteferry runtime` 检查版本和运行时，确认服务端启用了对应选项。普通 HTTPS 代理不能透传 QUIC。
+1. 两端运行 `byteferry runtime`，有 `hysteria-rs · in-process` 就能用默认 Rust 引擎。无需为此安装官方程序。确认服务端已开启对应的 UDP 监听或完成 Realms 注册；普通 HTTPS 代理不能透传 QUIC。
 2. 分别用 `--transport tcp`、`hysteria` 和 `realms` 运行 `probe`。若连首次 TCP 发现都不可达，先在能连接的网络上生成[设备专用邀请](./network/realms.md#invite)。
 3. 检查 UDP 是否被阻断、两端 NAT 是否允许打洞，以及隧道的最大传输单元（MTU）。[QUIC 初始包](https://www.rfc-editor.org/rfc/rfc9000.html#section-14)要求至少 1200 字节 UDP 载荷，另有 IP、UDP 头。MTU 为 1100 的路径即使 TCP 正常也无法容纳该包。
-4. 同一 NAT 下回环测试失败不等于跨网一定失败。换两个真实网络验证。网络不适合 UDP 时，保留 TCP 或使用 HTTPS 代理。
+4. Rust 引擎报告 `STUN failed` 时检查地址发现服务，`rendezvous failed` 时检查注册和匹配服务，`punch failed` 时检查两端之间的 UDP 通路。同一 NAT 下优先用局域网直连，必要时评估 [`--realm-lan`](./network/realms.md) 会披露的地址。网络不适合 UDP 时，保留 TCP 或使用 HTTPS 代理。
 
 ## 我连的是 Tailscale 地址，怎么知道打洞了？ {#tailscale}
 
-主机地址可以只负责首次发现，实际传输线路以任务日志为准。`Hysteria 2 / QUIC / Realms` 表示 Realms 线路；单独的 `Hysteria 2 / QUIC` 是固定 UDP 直连。参见[如何确认打洞成功](./network/realms.md#verify)。
+主机地址可以只负责首次发现，实际传输线路以任务日志为准。默认引擎显示 `hysteria-rs / QUIC / Realms` 表示 Realms 线路，`hysteria-rs / QUIC` 是固定 UDP 直连。可选官方引擎的前缀是 `Hysteria 2`。参见[如何确认打洞成功](./network/realms.md#verify)。
 
 ## 为什么速度是 0 B/s 或显示等待数据？ {#speed}
 

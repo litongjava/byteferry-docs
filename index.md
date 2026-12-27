@@ -39,6 +39,6 @@ features:
 ## 哪种连接适合你？
 
 - [局域网或已有 VPN](./network/routes.md) 先用固定证书直连，再比较主机和备用 IP 的速度。
-- [两端都在路由器后面](./network/realms.md) 用 Hysteria 2 和 Realms 尝试 UDP 打洞，确认数据走哪条线路。
+- [两端都在路由器后面](./network/realms.md) 用内置的 hysteria-rs 和 Realms 尝试 UDP 打洞，确认数据走哪条线路。
 - [已有 HTTPS 域名](./server/proxy.md) 用 Nginx 按路径转发，或通过 Cloudflare 连接到源站。
 - [大文件传到一半断了](./guide/resume.md) 保留暂存文件，检查路径和分块大小，再继续传输。

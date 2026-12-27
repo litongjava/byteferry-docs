@@ -1,6 +1,8 @@
 # 自动选路与故障回退
 
-在桌面端打开「新建会话 → 加速」。如果两台机器已经能用局域网或 VPN 互相访问，先试默认的「自动测速 · 故障回退」。没有 Hysteria 运行时时仍可使用 TCP。
+在桌面端打开「新建会话 → 加速」。如果两台机器已经能用局域网或 VPN 互相访问，先试默认的「自动测速 · 故障回退」。
+
+**线路**决定数据走 TCP、固定 UDP 还是 Realms；**加速引擎**决定本端用什么程序处理 Hysteria 2。默认的「hysteria-rs · 进程内」对应 `--hysteria-engine rust`，不需要外部程序。需要对照时可选「官方 Hysteria 2」或 `--hysteria-engine official`，见[引擎检查](./realms.md#engine)。
 
 ## 选哪种策略
 
@@ -8,7 +10,7 @@
 | --- | --- | --- |
 | 比较可用线路并保留备选 | `auto` | 固定证书直连；可另填一个备用 IP |
 | 只走指定主机的 TCP / TLS | `tcp` | 能连服务端 TCP 端口 |
-| 只走 Hysteria 2 UDP 直连 | `hysteria` | 两端有运行时，服务端声明的 UDP 端口可达 |
+| 只走 Hysteria 2 UDP 直连 | `hysteria` | 服务端开启了 `--hysteria-listen`，对应 UDP 端口可达 |
 | 只走 Hysteria 2 + Realms | `realms` | 服务端已注册，双端能建立打洞路径 |
 
 通过域名代理时只走 HTTPS，不使用备用 IP 和 UDP。无法通过 HTTP 代理选择 Realms。
